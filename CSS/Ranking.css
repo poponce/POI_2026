@@ -1,0 +1,234 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f0f2f5;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; 
+}
+
+/*----------------------- Barra de navegacion -----------------------*/
+.navbar {
+    background-color: #2e1d7f;
+    height: 80px;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+}
+
+.nav-container {
+    width: 90%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    height: 90px; 
+    width: auto;
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-menu a { color: white; font-size: 20px; text-decoration: none; }
+
+.main-content {
+    flex: 1;           
+    padding-top: 80px; 
+    padding-bottom: 40px;
+    width: 90%;
+    margin: 0 auto;
+}
+
+/*-----------------------Footer-----------------------*/
+.main-footer {
+    background-color: #0e0635f2;
+    color: white;
+    padding: 20px 0;
+    font-size: 14px;
+    margin-top: auto;
+}
+
+.footer-container {
+    width: 90%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-links a {
+    color: #adc6ff;
+    text-decoration: none;
+}
+
+/*-----------------------Ranking-----------------------*/
+:root {
+    --bg-dark: #0e0635;
+    --card-bg: rgba(255, 255, 255, 0.95);
+    --gold: #FFD700;
+    --silver: #C0C0C0;
+    --bronze: #CD7F32;
+    --platinum-gradient: linear-gradient(135deg, #2b78e4, #1a4f9b);
+}
+
+.ranking-container {
+    max-width: 1200px; 
+    margin: 100px auto 40px;
+    padding: 0 20px;
+}
+
+.ranking-header {
+    background: linear-gradient(135deg, #9d163f 0%, #2c125c 100%);
+    color: white;
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: -40px; /* Superposición para efecto moderno */
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* Tarjeta Principal */
+.leaderboard-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding-top: 50px; /* Espacio para la superposición del header */
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    backdrop-filter: blur(10px);
+}
+
+.card-header {
+    background: #1e1e1e;
+    color: #fff;
+    padding: 15px 25px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Estilos de la Tabla */
+.ranking-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px; /* Espaciado entre filas */
+    padding: 0 20px 20px;
+}
+
+.ranking-table th {
+    padding: 20px;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    color: #666;
+    letter-spacing: 1px;
+}
+
+.ranking-table tbody tr {
+    background: #fff;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+}
+
+.ranking-table tbody tr:hover {
+    transform: scale(1.01);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    background: #fdfdfd;
+}
+
+.ranking-table td {
+    padding: 15px 20px;
+    border-top: 1px solid #f0f0f0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+/* Estilizar la posición */
+.pos-cell {
+    font-size: 1.2rem;
+    font-weight: 800;
+    width: 60px;
+    text-align: center;
+}
+
+.medal.gold { color: var(--gold); text-shadow: 0 0 5px rgba(255,215,0,0.3); }
+.medal.silver { color: var(--silver); }
+.medal.bronze { color: var(--bronze); }
+
+/* Avatar y Usuario */
+.user-cell {
+    display: flex;
+    align-items: center; 
+    justify-content: flex-start; 
+    gap: 12px; 
+    text-align: left; 
+}
+
+/* Icono de perfil */
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    background-color: #9d163f;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    flex-shrink: 0; 
+}
+
+/* Contenedor del nombre y correo */
+.user-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; 
+    line-height: 1.2; 
+}
+
+
+/* Coronas estilizadas */
+.rank-crown {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 20px;
+    border-radius: 50px; 
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: white;
+    min-width: 120px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.crown-gold {
+    background: linear-gradient(135deg, #FFD700 0%, #DAA520 100%);
+    border: 1px solid #FFEC8B;
+}
+
+.crown-silver {
+    background: linear-gradient(135deg, #C0C0C0 0%, #8E8E8E 100%);
+    border: 1px solid #E8E8E8;
+}
+
+.crown-bronze {
+    background: linear-gradient(135deg, #CD7F32 0%, #8B4513 100%);
+    border: 1px solid #E9967A;
+}
+

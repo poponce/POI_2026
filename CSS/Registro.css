@@ -1,0 +1,273 @@
+:root {
+    --primary-color: #7c81c0; /* Color lila del botón y bordes */
+    --light-blue-bg: #e0f7fa; /* Color celeste claro del panel izquierdo */
+    --text-dark: #333;
+    --text-light: #666;
+    --bg-overlay: rgba(0, 0, 0, 0.4); /* Capa oscura sobre el fondo de roca */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fuente limpia similar */
+}
+
+body, html {
+    height: 100%;
+    width: 100%;
+}
+
+
+/* --- Fondo Texturizado (Roca) --- */
+.main-container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* Aplicamos el degradado con transparencia sobre la imagen */
+    background: linear-gradient(135deg, 
+                    rgba(0, 104, 71, 0.8),  
+                    rgba(0, 87, 184, 0.8),  
+                    rgba(179, 25, 89, 0.8)),  
+                url('../Imagenes/fondo_blanco.jpeg');
+                
+    background-size: cover;
+    background-position: center;
+    padding: 20px;
+}
+
+/* ---------------------------
+   Panel de Dos Columnas
+   --------------------------- */
+.registration-panel {
+    display: flex;
+    width: 900px;
+    max-width: 100%;
+    min-height: 550px;
+    background-color: #fff;
+    border-radius: 20px;
+    overflow: hidden; /* Para que los bordes redondeados se apliquen a los paneles internos */
+    box-shadow: 0 14px 28px rgba(0,0,0,0.25), 
+                0 10px 10px rgba(0,0,0,0.22);
+}
+
+/* --- Sección Izquierda: Bienvenida --- */
+.welcome-section {
+    flex: 1; /* Ocupa el 50% del ancho */
+    background-color: var(--light-blue-bg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0 40px;
+    text-align: center;
+}
+
+.welcome-section h1 {
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+    color: var(--text-dark);
+}
+
+.welcome-section p {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--text-light);
+    margin-bottom: 40px;
+    max-width: 300px;
+}
+
+/* ---------------------------
+  Boton de Inicio de Sesion
+   --------------------------- */
+.login-button {
+    background: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 12px 40px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.login-button:hover {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+/* --- Sección Derecha: Formulario --- */
+.form-section {
+    flex: 1; /* Ocupa el otro 50% */
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0 60px;
+}
+
+.form-section h2 {
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    color: var(--text-dark);
+}
+
+/* --- Estilos de Input --- */
+form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.input-group {
+    position: relative;
+    width: 100%;
+    max-width: 350px;
+}
+
+.prefix-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #aaa;
+    font-size: 1.2rem;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px 15px 15px 45px; /* Relleno izquierdo para el icono */
+    background-color: #f0f0f0; /* Fondo gris muy suave de los inputs */
+    border: none;
+    border-radius: 10px; /* Bordes menos redondeados que los botones */
+    font-size: 1rem;
+    color: var(--text-dark);
+}
+
+.input-group input:focus {
+    outline: none;
+    background-color: #e8e8e8;
+}
+
+
+/* ---------------------------
+   Boton de Registro
+   --------------------------- */
+.primary-button {
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    padding: 15px 45px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background-color 0.3s ease;
+}
+
+.primary-button:hover {
+    background-color: #6a6eab;
+}
+
+
+
+/* ---------------------------
+   Logo
+   --------------------------- */
+.logo-container {
+    height: 150px;     
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.welcome-logo {
+    width: 200px;      
+    height: auto;
+}
+
+
+/* ---------------------------
+   Footer
+   --------------------------- */
+footer {
+  background-color: #b9b9b9;
+  color: #181515;
+  padding: 10px;
+  position: fixed;
+  width: 100%;
+  bottom: 0;
+}
+
+.footer-contenedor {
+  display:flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.informacion {
+  display:flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+span { 
+  color: #0f20b8;
+  display: inline-block; 
+  margin-right: 10px; 
+}
+
+.footer-item {
+  position: absolute;
+  right: 30px;
+  display: flex;
+  align-items: center;
+}
+
+.footer-item img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+.footer-item h3 { 
+  margin: 0; font-size: 14px; 
+}
+
+p{
+    text-align: center;
+    margin-top: 10px;
+}
+
+
+
+/* --- Adaptabilidad (Responsive) --- */
+@media (max-width: 768px) {
+    .registration-panel {
+        flex-direction: column; /* Apila las columnas verticalmente */
+        height: auto;
+    }
+
+    .welcome-section {
+        padding: 60px 20px;
+        order: 2; /* Mueve la sección de bienvenida abajo en móvil */
+        border-radius: 0;
+    }
+
+    .form-section {
+        padding: 60px 20px;
+        order: 1; /* Mueve el formulario arriba */
+    }
+}
