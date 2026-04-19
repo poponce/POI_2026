@@ -1,3 +1,10 @@
+<?php
+session_start();
+if(!isset($_SESSION['id_usuario'])){
+    header("Location: Login.html");
+    exit();
+}
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -17,11 +24,11 @@
                 <img src="Recursos/Logo2.png" alt="Logo"> </div>
 
             <ul class="nav-menu">
-                <li><a href="#"><i class="fas fa-home"></i></a></li>
-                <li><a href="#"><i class="fas fa-comments"></i></a></li>
-                <li><a href="#"><i class="fas fa-user"></i></a></li>
-                <li><a href="#"><i class="fas fa-trophy"></i></a></li>
-                <li><a href="#"><i class="fas fa-sign-out-alt"></i></a></li>
+                <li><a href="Home.php"><i class="fas fa-home"></i></a></li>
+                <li><a href="CHAT.php"><i class="fas fa-comments"></i></a></li>
+                <li><a href="Perfil.php"><i class="fas fa-user"></i></a></li>
+                <li><a href="Ranking.php"><i class="fas fa-trophy"></i></a></li>
+                <li><a href="Logout.php"><i class="fas fa-sign-out-alt"></i></a></li>
             </ul>
         </div>
     </header>

@@ -28,25 +28,25 @@
 
             <div class="form-section">
                 <h2>Crear una Cuenta</h2>
-                <form id="RegistroForm" action="#" method="POST">
+                <form id="RegistroForm" action="registro.php" method="POST">
                     <div class="input-group">
                         <i class="material-icons prefix-icon">person_outline</i>
-                        <input type="text" placeholder="Nombre Completo" required>
+                        <input type="text" name="nombreCompleto" placeholder="Nombre Completo" required>
                     </div>
 
                     <div class="input-group">
                         <i class="material-icons prefix-icon">person_outline</i>
-                        <input type="usuario" placeholder="Nombre de Usuario" required>
+                        <input type="usuario" name="username" placeholder="Nombre de Usuario" required>
                     </div>
 
                     <div class="input-group">
                         <i class="material-icons prefix-icon">mail_outline</i>
-                        <input type="email" placeholder="Correo" required>
+                        <input type="email" name="correo" placeholder="Correo" required>
                     </div>
 
                     <div class="input-group">
                         <i class="material-icons prefix-icon">lock_outline</i>
-                        <input type="password" placeholder="Contraseña" required>
+                        <input type="password" name="password" placeholder="Contraseña" required>
                     </div>
                     
                     <button type="submit" class="primary-button">Registrarse</button>

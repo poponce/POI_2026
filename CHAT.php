@@ -1,3 +1,10 @@
+<?php
+session_start();
+if(!isset($_SESSION['id_usuario'])){
+    header("Location: Login.html");
+    exit();
+}
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -18,11 +25,11 @@
 
     <nav>
         <ul class="flex items-center gap-8">
-            <li><a href="#" class="hover:text-green-400 transition-colors"><i class="fas fa-home text-2xl"></i></a></li>
-            <li><a href="#" class="hover:text-green-400 transition-colors"><i class="fas fa-comments text-2xl"></i></a></li>
-            <li><a href="#" class="hover:text-green-400 transition-colors"><i class="fas fa-user text-2xl"></i></a></li>
-            <li><a href="#" class="hover:text-green-400 transition-colors"><i class="fas fa-trophy text-2xl"></i></a></li>
-            <li><a href="#" class="hover:text-red-400 transition-colors"><i class="fas fa-sign-out-alt text-2xl"></i></a></li>
+            <li><a href="Home.php" class="hover:text-green-400 transition-colors"><i class="fas fa-home text-2xl"></i></a></li>
+            <li><a href="CHAT.php" class="hover:text-green-400 transition-colors"><i class="fas fa-comments text-2xl"></i></a></li>
+            <li><a href="Perfil.php" class="hover:text-green-400 transition-colors"><i class="fas fa-user text-2xl"></i></a></li>
+            <li><a href="Ranking.php" class="hover:text-green-400 transition-colors"><i class="fas fa-trophy text-2xl"></i></a></li>
+            <li><a href="Logout.php" class="hover:text-red-400 transition-colors"><i class="fas fa-sign-out-alt text-2xl"></i></a></li>
         </ul>
     </nav>
 
