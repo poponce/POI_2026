@@ -18,7 +18,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 
         if(password_verify($password_ingresada, $usuario['Contrasena'])){
             $_SESSION['id_usuario'] = $usuario['ID_Usuario'];
-            $_SESSION['nombre_Usuario'] = $usuario['Nombre_Usuario'];
+            $_SESSION['nombre_usuario'] = $usuario['Nombre_Usuario'];
 
             $update_sql = "UPDATE Usuario SET Estado_Conexion = TRUE WHERE ID_Usuario = ?";
             $update_stmt = $conn->prepare($update_sql);

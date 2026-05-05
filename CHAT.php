@@ -1,7 +1,7 @@
 <?php
 session_start();
-if(!isset($_SESSION['id_usuario'])){
-    header("Location: Login.html");
+if (!isset($_SESSION['id_usuario'])) {
+    header("Location: Login.html"); // O Login.php
     exit();
 }
 ?>
@@ -83,89 +83,10 @@ if(!isset($_SESSION['id_usuario'])){
                 <i class="fa-solid fa-video text-gray-500 hover:text-blue-500 cursor-pointer"></i>
             </div>
 <!--                 area de mensajes               -->
-            <div class="flex-1 overflow-y-auto p-4 space-y-4">
-                <!--                mensajes entrantes              -->
-                <div class="flex w-full items-end gap-2 justify-start">
-                    <div class="relative">
-                        <img src="Recursos/Corona1.png" class="absolute -top-5 left-1/2 -translate-x-1/2 w-16 drop-shadow-md"
-                        alt="rango">
-                        <img src="Recursos/Logo.png" alt="premio" class="w-10 h-10 rounded-full border-2 border-amber-800 object-cover shadow-sm" >
-                    </div>
-                    <div class="flex flex-col items-start">
-                        <span class="text-xs text-indigo-900 font-bold mb-1 ml-1">
-                            Juan Pérez
-                        </span>
-                     <span class="bg-white p-3 rounded-lg rounded-tl-none shadow max-w-xs">
-                        a que hora es el partido padre santo?
-                     </span>
-                    </div>
-                </div>
-                <!--                mensajes salientes              -->
-                <div class="flex w-full items-end gap-2 justify-end">
-                    <div class="flex flex-col items-end">
-                         <span class="text-xs text-indigo-900 font-bold mb-1 ml-1">
-                            Manolo Gonzalo
-                        </span>
-                     <span class="bg-green-200 p-3 rounded-lg rounded-tr-none shadow max-w-xs">
-                         A las 7 en el volcán.
-                     </span>
-                     </div>
-                     <div class="relative">
-                        <img src="Recursos/Corona2.png" class="absolute -top-5 left-1/2 -translate-x-1/2 w-16 drop-shadow-md"
-                        alt="rango">
-                        <img src="Recursos/Logo.png" alt="premio" class="w-10 h-10 rounded-full border-2 border-gray-600 object-cover shadow-sm" >
-                    </div>
-                </div>
-                <!--                mensajes entrantes              -->
-                <div class="flex w-full items-end gap-2 justify-start">
-                    <div class="relative">
-                        <img src="Recursos/Corona3.png" class="absolute -top-5 left-1/2 -translate-x-1/2 w-16 drop-shadow-md"
-                        alt="rango">
-                        <img src="Recursos/Logo.png" alt="premio" class="w-10 h-10 rounded-full border-2 border-yellow-400 object-cover shadow-sm" >
-                    </div>
-                    <div class="flex flex-col items-start">
-                        <span class="text-xs text-indigo-900 font-bold mb-1 ml-1">
-                            Maricarmen Cabrera 
-                        </span>
-                     <span class="bg-white p-3 rounded-lg rounded-tl-none shadow max-w-xs">
-                        Excentenos profe 
-                     </span>
-                     </div>
-                </div>
-                <!--                mensajes salientes              -->
-                <div class="flex w-full items-end gap-2 justify-end">
-                    <div class="flex flex-col items-end">
-                        <span class="text-xs text-indigo-900 font-bold mb-1 ml-1">
-                            Julian Emmanuel
-                        </span>
-                     <span class="bg-green-200 p-3 rounded-lg rounded-tr-none shadow max-w-xs">
-                         este es un mensaje subliminal
-                     </span>
-                     </div>
-                     <div class="relative">
-                        <img src="Recursos/Corona4.png" class="absolute -top-5 left-1/2 -translate-x-1/2 w-16 drop-shadow-md"
-                        alt="rango">
-                        <img src="Recursos/Logo.png" alt="premio" class="w-10 h-10 rounded-full border-2 border-fuchsia-700 object-cover shadow-sm" >
-                    </div>
-                </div>
-                <!--                mensajes entrantes              -->
-                <div class="flex w-full items-end gap-2 justify-start">
-                    <div class="relative">
-                        <img src="Recursos/Corona5.png" class="absolute -top-5 left-1/2 -translate-x-1/2 w-16 drop-shadow-md"
-                        alt="rango">
-                        <img src="Recursos/Logo.png" alt="premio" class="w-10 h-10 rounded-full border-2 border-red-600 object-cover shadow-sm" >
-                    </div>
-                    <div class="flex flex-col items-start">
-                        <span class="text-xs text-indigo-900 font-bold mb-1 ml-1">
-                            Samuel Ponce 
-                        </span>
-                     <span class="bg-white p-3 rounded-lg rounded-tl-none shadow max-w-xs">
-                        Deja de subir el precio al transporte público Samuel García 
-                     </span>
-                     </div>
-                </div>
+            <div id="cajaMensajes" class="flex-1 overflow-y-auto p-4 space-y-4">
+                
             </div>
-
+            <!--                  zona de envío de mensaje                 -->
             <div class="p-3 bg-white border-t flex gap-2">
                 <label class="bg-green-600 cursor-pointer text-white w-10 h-10 rounded-full flex justify-center items-center hover:bg-green-800">
                     <input type="file" class="hidden " multiple>
@@ -175,8 +96,8 @@ if(!isset($_SESSION['id_usuario'])){
                     <i class="fa-solid fa-map-location"></i>
                 </button>
                 </button>
-                <input type="text" placeholder="Escribe un mensaje..." class="flex-1 border rounded-full px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-600">
-                <button class="bg-green-700 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-green-800">
+                <input type="text" id="inputMensaje" placeholder="Escribe un mensaje..." class="flex-1 border rounded-full px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-600">
+                <button id="btnEnviar" class="bg-green-700 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-green-800">
                     <i class="fa-solid fa-paper-plane"></i>
                 </button>
             </div>
@@ -234,6 +155,72 @@ if(!isset($_SESSION['id_usuario'])){
     <footer class="bg-gray-800 text-gray-400 text-sm p-2 text-center">
         <p>&copy; 2026 FIFA World Cup App - Políticas de Privacidad</p>
     </footer>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+
+<script>
+    const miNombreUsuario = <?php echo json_encode($_SESSION['nombre_usuario'] ?? 'Error_Nombre'); ?>;
+    const miIdUsuario = <?php echo json_encode($_SESSION['id_usuario'] ?? 0); ?>;
+    
+    const socket = io('http://172.20.10.2:3000');
+    const inputMensaje = document.getElementById('inputMensaje');
+    const btnEnviar = document.getElementById('btnEnviar');
+    const cajaMensajes = document.getElementById('cajaMensajes');
+
+    // Función para pintar mensajes
+    function agregarBurbuja(datos) {
+        const div = document.createElement('div');
+        
+        // Ahora comparamos por ID,
+        const esMio = (datos.id_usuario === miIdUsuario);
+        
+        div.className = esMio ? "flex w-full items-end gap-2 justify-end" : "flex w-full items-end gap-2 justify-start";
+        
+        // ponemos datos.usuario
+        div.innerHTML = `
+            <div class="flex flex-col items-${esMio ? 'end' : 'start'}">
+                <span class="text-xs text-indigo-900 font-bold mb-1 ml-1">${datos.usuario}</span>
+                <span class="${esMio ? 'bg-green-200' : 'bg-white'} p-3 rounded-lg shadow max-w-xs text-sm">${datos.texto}</span>
+            </div>
+        `;
+        
+        cajaMensajes.appendChild(div);
+        cajaMensajes.scrollTop = cajaMensajes.scrollHeight; // Bajarscroll automáticamente
+    }
+
+    // 1. Recibir todos los mensajes viejos al entrar
+    socket.on('historial_mensajes', (mensajes_viejos) => {
+        cajaMensajes.innerHTML = ''; // Limpiamos la caja
+        mensajes_viejos.forEach(mensaje => {
+            agregarBurbuja(mensaje); // Pintamos uno por uno
+        });
+    });
+
+    // 2. Recibir un mensaje nuevo en tiempo real
+    socket.on('mensaje_nuevo', (datos) => {
+        agregarBurbuja(datos);
+    });
+
+    // 3. Enviar un mensaje
+    btnEnviar.addEventListener('click', () => {
+        const texto = inputMensaje.value.trim();
+        if (texto !== '') {
+            socket.emit('mensaje_nuevo', {
+                id_usuario: miIdUsuario,
+                usuario: miNombreUsuario,
+                texto: texto
+            });
+            inputMensaje.value = '';
+        }
+    });
+
+    // Enviar también al presionar la tecla "Enter"
+    inputMensaje.addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') {
+            btnEnviar.click();
+        }
+    });
+</script>
 
 </body>
 </html>

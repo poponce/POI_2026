@@ -5,6 +5,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
+  min-height: 100vh; /* Cambiado a min-height para evitar cortes en móvil */
   height: 100vh;
 
   background: linear-gradient(135deg, #006847, #0057b8, #ff0000),
@@ -215,7 +216,7 @@ input[type="date"] {
 
 .image-container img {
   width: 105%;
-  height: 200%;
+  height: auto; /* Ajustado para mantener proporción */
   object-fit: contain;
   filter: drop-shadow(5px 20px 3px rgba(0,0,0,0.5));
   transition: transform 0.3s ease;
@@ -323,4 +324,62 @@ span {
   font-size: 2rem;
   font-weight: bold;
   color: #ffdd57;
+}
+
+/* -----------------------------------------------------------
+   AQUÍ EMPIEZAN LOS CAMBIOS PARA CELULAR (Media Query)
+   ----------------------------------------------------------- */
+
+@media (max-width: 850px) {
+    body {
+        flex-direction: column; /* Apila logo y login verticalmente */
+        height: auto;
+        padding: 40px 0 150px 0; /* Espacio para que el contenido no choque con el footer */
+        justify-content: flex-start;
+    }
+
+    .image-container {
+        margin-right: 0; /* Eliminamos el margen lateral de PC */
+        margin-bottom: 20px;
+        width: 80%; /* El logo se ajusta al ancho del cel */
+        max-width: 300px;
+        text-align: center;
+    }
+
+    .image-container img {
+        width: 100%;
+    }
+
+    .login-container {
+        width: 90%; /* El cuadro de login ocupa casi todo el ancho */
+        padding: 25px;
+    }
+
+    .usuarios-registrados {
+        position: relative; /* Deja de ser absoluto para fluir en el diseño móvil */
+        bottom: 0;
+        padding: 15px; /* Reducimos el padding excesivo de 300px */
+        width: 90%;
+        margin-top: 30px;
+        text-align: center;
+    }
+
+    .usuarios-registrados h3 {
+        font-size: 0.9rem;
+        margin-bottom: 0;
+    }
+
+    .numero {
+        font-size: 1.5rem;
+    }
+
+    footer {
+        position: relative; /* En móvil es mejor que el footer esté al final del scroll */
+        margin-top: 40px;
+    }
+
+    .informacion span {
+        margin-right: 5px;
+        font-size: 12px;
+    }
 }
